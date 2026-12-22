@@ -34,7 +34,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, .brand-name, .cinema-word, .price {
+h1, h2, h3, .brand-name, .price, .flagship-price {
   font-family: 'Space Grotesk', system-ui, sans-serif;
   letter-spacing: -0.025em;
 }
@@ -326,38 +326,15 @@ img, video {
   z-index: 1;
 }
 
-/* Soft radial vignette ensures invisible blending on any viewport aspect ratio */
+/* 4-sided seamless edge vignette ensures invisible blending into #0A0B11 on any aspect ratio */
 .cinema-vignette {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(10, 11, 17, 0.55) 0%, rgba(10, 11, 17, 0) 18%, rgba(10, 11, 17, 0) 72%, rgba(10, 11, 17, 0.88) 100%),
-    radial-gradient(ellipse at center, transparent 52%, rgba(10, 11, 17, 0.78) 100%);
-}
-
-/* Restrained editorial display words behind/framing the sequence */
-.cinema-type-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 4vw;
-  user-select: none;
-}
-
-.cinema-word {
-  font-size: clamp(4.8rem, 13.5vw, 13rem);
-  font-weight: 700;
-  line-height: 0.9;
-  letter-spacing: 0.04em;
-  color: rgba(248, 250, 252, 0.038);
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.06);
-  will-change: transform, opacity;
+    linear-gradient(180deg, #0A0B11 0%, rgba(10, 11, 17, 0) 14%, rgba(10, 11, 17, 0) 76%, #0A0B11 100%),
+    linear-gradient(90deg, #0A0B11 0%, rgba(10, 11, 17, 0) 12%, rgba(10, 11, 17, 0) 88%, #0A0B11 100%);
 }
 
 /* Cinema Overlays */
@@ -868,8 +845,126 @@ img, video {
 }
 
 /* =========================================================
-   PRICING SECTION
+   PRICING SECTION (FLAGSHIP MAIN PLAN + SERVICE TABS)
 ========================================================= */
+.flagship-plan {
+  display: grid;
+  grid-template-columns: 1.45fr 0.9fr;
+  gap: 36px;
+  padding: 36px 38px;
+  margin-bottom: 42px;
+  align-items: center;
+  border-color: rgba(0, 229, 255, 0.36);
+  background:
+    radial-gradient(circle at top right, rgba(0, 229, 255, 0.11), transparent 48%),
+    radial-gradient(circle at bottom left, rgba(108, 71, 255, 0.15), transparent 52%),
+    var(--surface);
+}
+
+.flagship-plan::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gradient);
+}
+
+.flagship-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.flagship-left h3 {
+  font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+  line-height: 1.12;
+  margin-bottom: 12px;
+}
+
+.flagship-desc {
+  color: #CBD5E1;
+  font-size: 0.97rem;
+  max-width: 560px;
+  margin-bottom: 22px;
+}
+
+.flagship-features {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 11px 20px;
+  font-size: 0.91rem;
+  color: #E2E8F0;
+}
+
+.flagship-features li::before {
+  content: "✓";
+  color: var(--cyan);
+  font-weight: 700;
+  margin-right: 9px;
+}
+
+.flagship-right {
+  padding: 28px 26px;
+  border-radius: 16px;
+  background: rgba(10, 11, 17, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.flagship-eyebrow {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--cyan);
+}
+
+.flagship-price {
+  font-size: clamp(2.5rem, 3.8vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.flagship-price span {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.flagship-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.tabs-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+
+.tabs-divider::before,
+.tabs-divider::after {
+  content: "";
+  height: 1px;
+  width: 60px;
+  background: var(--border);
+}
+
 .tabs-shell {
   display: flex;
   justify-content: center;
@@ -1113,11 +1208,17 @@ img, video {
   .story-overlay.align-right .story-corner {
     justify-content: flex-start;
   }
+  .flagship-plan,
+  .flagship-features,
   .video-showcase,
   .portfolio-grid,
   .pricing-grid,
   .pricing-grid.two-col {
     grid-template-columns: 1fr;
+  }
+  .flagship-plan {
+    padding: 26px 22px;
+    gap: 24px;
   }
   .process-line {
     display: none;

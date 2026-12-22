@@ -161,7 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Instant paint poster (frame 1 in < 50ms)
   posterImg = new Image();
   posterImg.decoding = "async";
-  posterImg.src = "assets/seq-poster.webp";
+  posterImg.src = "assets/seq-poster.webp?v=2";
   posterImg.onload = () => {
     if (lastDrawnIndex === -1) drawFrame(0);
   };
@@ -170,7 +170,7 @@ document.addEventListener("DOMContentLoaded", () => {
   for (let i = 0; i < SHEET_COUNT; i++) {
     const img = new Image();
     img.decoding = "async";
-    img.src = `assets/seq-${String(i + 1).padStart(2, "0")}.webp`;
+    img.src = `assets/seq-${String(i + 1).padStart(2, "0")}.webp?v=2`;
     img.onload = () => {
       loadedSheets += 1;
       if (loadStatus) {
@@ -199,8 +199,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const beat1 = document.getElementById("beat1");
   const beat2 = document.getElementById("beat2");
   const beat3 = document.getElementById("beat3");
-  const wordLeft = document.getElementById("wordLeft");
-  const wordRight = document.getElementById("wordRight");
   const railBtns = document.querySelectorAll(".rail-btn");
   const progressBar = document.getElementById("scrollProgress");
   const navbar = document.getElementById("navbar");
@@ -222,16 +220,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 1:1 scrubbed frame index across 0..127
     requestFrameUpdate(p * (TOTAL_FRAMES - 1));
-
-    // Subtle editorial kinetic word separation (moves ONLY with scroll)
-    if (wordLeft && wordRight) {
-      const shift = p * 26;
-      const wordOpacity = Math.max(0, 1 - p * 2.2);
-      wordLeft.style.transform = `translate3d(${-shift}vw, 0, 0)`;
-      wordRight.style.transform = `translate3d(${shift}vw, 0, 0)`;
-      wordLeft.style.opacity = String(wordOpacity);
-      wordRight.style.opacity = String(wordOpacity);
-    }
 
     // Active editorial beat windows
     const isHero = p < 0.14;
