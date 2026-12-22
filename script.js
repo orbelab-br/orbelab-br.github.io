@@ -44,16 +44,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ===================================================================
-     2. SCROLL-LOCKED 128-FRAME HD STUDIO SEQUENCE (16 WEBP SPRITE SHEETS)
-        Zero autonomous animation — dead still until the user scrolls!
+     2. SCROLL-LOCKED 96-FRAME FULL HD 1080P SEQUENCE (24 WEBP SHEETS)
+        Single-pass master export • 100% motionless when scroll stops!
   =================================================================== */
-  const TOTAL_FRAMES = 128;
-  const SHEET_COUNT = 16;
+  const TOTAL_FRAMES = 96;
+  const SHEET_COUNT = 24;
   const COLS = 2;
-  const ROWS = 4;
-  const PER_SHEET = COLS * ROWS; // 8 frames per sheet
-  const FRAME_W = 1280;
-  const FRAME_H = 720;
+  const ROWS = 2;
+  const PER_SHEET = COLS * ROWS; // 4 Full HD 1920x1080 frames per 3840x2160 sheet
+  const FRAME_W = 1920;
+  const FRAME_H = 1080;
 
   const canvas = document.getElementById("sequenceCanvas");
   const ctx = canvas ? canvas.getContext("2d", { alpha: false }) : null;
@@ -78,6 +78,8 @@ document.addEventListener("DOMContentLoaded", () => {
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
     lastDrawnIndex = -1; // force redraw
     drawFrame(Math.round(currentFrame));
   }
@@ -90,24 +92,21 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.fillStyle = "#0A0B11";
     ctx.fillRect(0, 0, vw, vh);
 
-    // Smart studio framing: cover softly on landscape, contain cleanly on narrow screens
-    // so the wide diagonal exploded view is NEVER clipped off the sides!
+    // Native crisp 1:1 studio framing: zero soft over-stretching on Full HD displays
     const imgAspect = sw / sh;
     const viewAspect = vw / vh;
     let dw, dh;
     if (viewAspect > imgAspect) {
-      // Wide monitor: match height cleanly (slight upscale 1.04 for full-bleed studio presence)
-      dh = vh * 1.02;
+      dh = vh;
       dw = dh * imgAspect;
     } else {
-      // Narrower / mobile: fit width with generous presence so exploded hardware stays visible
-      dw = vw * 1.06;
+      dw = vw;
       dh = dw / imgAspect;
     }
 
     const dx = (vw - dw) * 0.5;
     // Slight upward optical offset at Frame 0 so the laptop sits neatly above the bottom hero bar
-    const heroLift = Math.max(0, 1 - currentFrame / 28) * (vh * 0.055);
+    const heroLift = Math.max(0, 1 - currentFrame / 22) * (vh * 0.055);
     const dy = (vh - dh) * 0.5 - heroLift;
 
     ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
@@ -130,7 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (frameCounter) {
-      frameCounter.textContent = `FRAME ${String(idx + 1).padStart(3, "0")} / ${TOTAL_FRAMES}`;
+      frameCounter.textContent = `FRAME ${String(idx + 1).padStart(3, "0")} / ${String(TOTAL_FRAMES).padStart(3, "0")}`;
     }
   }
 
@@ -158,24 +157,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Instant paint poster (frame 1 in < 50ms)
+  // Instant paint poster (Full HD frame 1)
   posterImg = new Image();
   posterImg.decoding = "async";
-  posterImg.src = "assets/seq-poster.webp?v=2";
+  posterImg.src = "assets/hd-poster.webp";
   posterImg.onload = () => {
     if (lastDrawnIndex === -1) drawFrame(0);
   };
 
-  // Preload all 16 HD sprite sheets cleanly in order
+  // Preload all 24 Full HD sprite sheets cleanly in order
   for (let i = 0; i < SHEET_COUNT; i++) {
     const img = new Image();
     img.decoding = "async";
-    img.src = `assets/seq-${String(i + 1).padStart(2, "0")}.webp?v=2`;
+    img.src = `assets/hd-${String(i + 1).padStart(2, "0")}.webp`;
     img.onload = () => {
       loadedSheets += 1;
       if (loadStatus) {
         loadStatus.textContent = loadedSheets === SHEET_COUNT
-          ? "STUDIO HD"
+          ? "STUDIO 1080P"
           : `CARREGANDO ${Math.round((loadedSheets / SHEET_COUNT) * 100)}%`;
       }
       // Redraw if currently viewing a frame inside this newly loaded sheet
