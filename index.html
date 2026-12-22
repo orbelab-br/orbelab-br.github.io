@@ -3,106 +3,204 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orbe Lab — Vídeos, Social Media & Criação de Sites</title>
-  <meta name="description" content="Transformamos marcas em presença digital de alto impacto. Edição de vídeos, pacotes de posts e landing pages focadas em conversão." />
-  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <title>Orbe Lab — Vídeos, Social Media &amp; Sites de Estúdio</title>
+  <meta name="description" content="Agência criativa digital. Edição de vídeos com retenção máxima, direção de arte para social media e sites cinematográficos feitos para converter." />
+  <link rel="icon" type="image/png" href="assets/orbelab-logo-transparente.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Scroll Progress Bar -->
+  <!-- Subtle Top Scroll Progress Hairline -->
   <div class="scroll-progress" id="scrollProgress"></div>
 
-  <!-- Ambient Parallax Glows -->
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="orb orb-1" data-parallax="0.18"></div>
-    <div class="orb orb-2" data-parallax="-0.14"></div>
-    <div class="orb orb-3" data-parallax="0.1"></div>
-    <div class="grid-overlay"></div>
-  </div>
-
-  <!-- Navbar -->
+  <!-- Minimal Architectural Navbar -->
   <header class="navbar" id="navbar">
-    <div class="container nav-inner">
+    <div class="nav-shell">
       <a href="#inicio" class="brand">
-        <img src="logo.jpg" alt="Orbe Lab" class="brand-logo" />
-        <span class="brand-name">Orbe<span>Lab</span></span>
+        <img src="assets/orbelab-logo-transparente.png" alt="Orbe Lab" class="brand-logo" />
+        <span class="brand-name">ORBE<span>LAB</span></span>
       </a>
 
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#cinema">Apresentação</a>
         <a href="#portfolio">Portfólio</a>
+        <a href="#processo">Processo</a>
         <a href="#planos">Planos</a>
-        <a href="https://www.instagram.com/orbelab.br/" target="_blank" rel="noopener">@orbelab.br</a>
+        <a href="https://www.instagram.com/orbelab.br/" target="_blank" rel="noopener" class="nav-ig">@orbelab.br</a>
       </nav>
 
-      <a
-        href="https://wa.me/5527998023286?text=Oi!%20Vim%20pelo%20site%20da%20Orbe%20Lab%20e%20quero%20um%20or%C3%A7amento."
-        target="_blank"
-        rel="noopener"
-        class="btn btn-primary btn-sm"
-      >
-        Chamar no WhatsApp
-      </a>
+      <div class="nav-right">
+        <a
+          href="https://wa.me/5527998023286?text=Oi!%20Vim%20pelo%20site%20da%20Orbe%20Lab%20e%20quero%20um%20or%C3%A7amento."
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary btn-sm"
+        >
+          Orçamento
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <a href="#cinema">Apresentação</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#processo">Processo</a>
+      <a href="#planos">Planos</a>
+      <a href="https://www.instagram.com/orbelab.br/" target="_blank" rel="noopener">@orbelab.br</a>
     </div>
   </header>
 
-  <main>
-    <!-- Hero Section -->
-    <section class="hero" id="inicio">
-      <div class="container hero-content">
-        <div class="badge reveal" data-delay="0">
-          <span class="pulse-dot"></span>
-          Condição Especial de Lançamento • Vagas Limitadas
+  <main id="inicio">
+    <!-- =========================================================
+         SCROLL-LOCKED STUDIO CINEMA SEQUENCE (128 HD FLOW FRAMES)
+         100% motionless when idle • moves strictly 1:1 with scroll
+    ========================================================== -->
+    <section class="cinema-track" id="cinema" aria-label="Apresentação interativa Orbe Lab">
+      <div class="cinema-sticky">
+        <!-- Seamless Full-Viewport Frame-Sequence Canvas -->
+        <canvas id="sequenceCanvas" aria-hidden="true"></canvas>
+        <div class="cinema-vignette" aria-hidden="true"></div>
+
+        <!-- Subtle Editorial Kinetic Backdrop Words (scroll-driven only) -->
+        <div class="cinema-type-layer" aria-hidden="true">
+          <div class="cinema-word word-left" id="wordLeft">ORBE</div>
+          <div class="cinema-word word-right" id="wordRight">LAB</div>
         </div>
 
-        <h1 class="hero-title reveal" data-delay="80">
-          Tire sua marca do amadorismo e
-          <span class="gradient-text">domine o digital.</span>
-        </h1>
+        <!-- BEAT 0: HERO OVERLAY (visible at scroll 0%, fades out cleanly on scroll) -->
+        <div class="cinema-overlay hero-overlay active" id="beatHero">
+          <div class="container hero-layout">
+            <div class="hero-meta-row">
+              <span class="meta-chip">ESTÚDIO DIGITAL • CONDIÇÃO DE LANÇAMENTO</span>
+              <span class="meta-services">VÍDEOS &nbsp;/&nbsp; SOCIAL MEDIA &nbsp;/&nbsp; SITES</span>
+            </div>
 
-        <p class="hero-subtitle reveal" data-delay="160">
-          Edição de vídeos com retenção máxima, pacotes de posts estratégicos e
-          landing pages rápidas feitas para gerar clientes direto no seu WhatsApp.
-        </p>
+            <div class="hero-spacer" aria-hidden="true"></div>
 
-        <div class="hero-actions reveal" data-delay="240">
-          <a
-            href="https://wa.me/5527998023286?text=Oi!%20Vim%20pelo%20site%20da%20Orbe%20Lab%20e%20quero%20pedir%20um%20or%C3%A7amento."
-            target="_blank"
-            rel="noopener"
-            class="btn btn-primary btn-lg"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.85 11.85 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.91-9.89 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
-            Pedir Orçamento Agora
-          </a>
-          <a href="#portfolio" class="btn btn-ghost btn-lg">
-            Ver Portfólio
-            <span class="arrow">↓</span>
-          </a>
+            <div class="hero-bottom">
+              <div class="hero-headline-col">
+                <h1 class="hero-title">
+                  Sua marca com<br />
+                  <span class="gradient-text">precisão de estúdio.</span>
+                </h1>
+                <p class="hero-subtitle">
+                  Edição de vídeos de alta retenção, social media estratégico e sites cinematográficos
+                  desenhados para gerar clientes direto no seu WhatsApp.
+                </p>
+              </div>
+
+              <div class="hero-cta-col">
+                <div class="hero-actions">
+                  <a
+                    href="https://wa.me/5527998023286?text=Oi!%20Vim%20pelo%20site%20da%20Orbe%20Lab%20e%20quero%20pedir%20um%20or%C3%A7amento."
+                    target="_blank"
+                    rel="noopener"
+                    class="btn btn-primary btn-lg"
+                  >
+                    Pedir Orçamento
+                  </a>
+                  <a href="#portfolio" class="btn btn-ghost btn-lg">
+                    Ver Portfólio
+                  </a>
+                </div>
+                <div class="scroll-hint">
+                  <span class="scroll-rule"></span>
+                  <span>ROLE PARA EXPLORAR</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="hero-pills reveal" data-delay="320">
-          <div class="pill">🎬 Edição de Vídeos</div>
-          <div class="pill">📱 Pacotes de Posts</div>
-          <div class="pill">💻 Criação de Sites</div>
-          <div class="pill">⚡ Entrega Ágil</div>
+        <!-- BEAT 1: MECHANICAL ORBE LOCKED CENTER (scroll ~22%–48%) -->
+        <div class="cinema-overlay story-overlay" id="beat1">
+          <div class="container story-corner">
+            <div class="story-card">
+              <span class="eyebrow">01 / EDIÇÃO DE VÍDEOS</span>
+              <h2>Retenção real nos <span class="gradient-text">primeiros 3 segundos.</span></h2>
+              <p>
+                Cortes precisos, legendas dinâmicas, color grading cinematográfico e sound design
+                pensados para segurar atenção do início ao CTA.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BEAT 2: MECHANICAL DISASSEMBLY OPENING (scroll ~52%–74%) -->
+        <div class="cinema-overlay story-overlay align-right" id="beat2">
+          <div class="container story-corner">
+            <div class="story-card">
+              <span class="eyebrow">02 / SOCIAL MEDIA &amp; DIREÇÃO DE ARTE</span>
+              <h2>Um feed com peso de <span class="gradient-text">marca consolidada.</span></h2>
+              <p>
+                Posts estáticos e carrosséis com direção de arte sob medida — visual consistente
+                que tira sua empresa do amadorismo no Instagram.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BEAT 3: FULL EXPLODED ARCHITECTURE (scroll ~78%–98%) -->
+        <div class="cinema-overlay story-overlay" id="beat3">
+          <div class="container story-corner">
+            <div class="story-card">
+              <span class="eyebrow">03 / CRIAÇÃO DE SITES</span>
+              <h2>Engenharia visual feita para <span class="gradient-text">converter.</span></h2>
+              <p>
+                Landing pages ultrarrápidas, responsivas no celular e construídas com estética de estúdio
+                para levar o cliente direto ao seu WhatsApp.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minimal Right-Edge Chapter Navigation + Precision Frame Telemetry -->
+        <div class="cinema-rail" aria-label="Capítulos da sequência">
+          <button type="button" class="rail-btn active" data-jump="0.00" aria-label="Início">
+            <span class="rail-num">00</span>
+            <span class="rail-bar"></span>
+          </button>
+          <button type="button" class="rail-btn" data-jump="0.36" aria-label="Edição de Vídeos">
+            <span class="rail-num">01</span>
+            <span class="rail-bar"></span>
+          </button>
+          <button type="button" class="rail-btn" data-jump="0.64" aria-label="Social Media">
+            <span class="rail-num">02</span>
+            <span class="rail-bar"></span>
+          </button>
+          <button type="button" class="rail-btn" data-jump="0.90" aria-label="Criação de Sites">
+            <span class="rail-num">03</span>
+            <span class="rail-bar"></span>
+          </button>
+        </div>
+
+        <div class="frame-telemetry" aria-hidden="true">
+          <span id="frameCounter">FRAME 001 / 128</span>
+          <span class="telemetry-sep">·</span>
+          <span id="loadStatus">STUDIO HD</span>
         </div>
       </div>
     </section>
 
-    <!-- Portfolio Section -->
-    <section class="section" id="portfolio">
+    <!-- =========================================================
+         PORTFOLIO IN ACTION (EDIT MAX + SOCIAL + SITES)
+    ========================================================== -->
+    <section class="section portfolio-section" id="portfolio">
       <div class="container">
-        <div class="section-header reveal">
+        <div class="section-header gs-reveal">
           <span class="eyebrow">PORTFÓLIO EM AÇÃO</span>
           <h2>Veja a diferença na prática</h2>
-          <p>Do vídeo bruto ao corte de alta retenção, passando por feeds que chamam atenção e sites feitos para converter.</p>
+          <p>Do corte bruto à edição de alta retenção, passando por direção de arte e páginas desenhadas para vender.</p>
         </div>
 
         <!-- Featured Video Comparison: Edit Max vs Sem Edição -->
-        <div class="video-showcase card-glass reveal-scale">
+        <div class="video-showcase studio-panel gs-reveal">
           <div class="video-frame-wrap">
             <div class="video-badge-row">
               <span class="tag-pill tag-cyan">COMPARATIVO REAL</span>
@@ -111,12 +209,13 @@
             <div class="video-container">
               <video
                 id="editMaxVideo"
-                src="edit-max-comparacao.mp4"
+                src="assets/edit-max-comparacao.mp4?v=4"
                 autoplay
                 muted
                 loop
                 playsinline
               ></video>
+              <div class="video-progress-bar"><span id="videoProgressFill"></span></div>
               <div class="video-controls">
                 <button type="button" class="video-btn" id="toggleMute" aria-label="Ativar ou desativar som">
                   🔇 Ativar Som
@@ -130,16 +229,16 @@
 
           <div class="video-info">
             <span class="eyebrow">EDIÇÃO DE VÍDEOS • ANTES VS. DEPOIS</span>
-            <h3>O poder do plano <span class="gradient-text">Edit Max</span></h3>
+            <h3>O padrão do plano <span class="gradient-text">Edit Max</span></h3>
             <p>
               Compare o corte bruto sem tratamento com a edição profissional da Orbe Lab:
               ritmo dinâmico, color grading cinematográfico e legendas animadas que prendem o espectador até o último segundo.
             </p>
             <ul class="feature-list">
-              <li><span class="check">✦</span> Cortes secos + zooms estratégicos de retenção</li>
-              <li><span class="check">✦</span> Legendas dinâmicas com palavras-chave em destaque</li>
-              <li><span class="check">✦</span> Color grading cinematográfico e nitidez aprimorada</li>
-              <li><span class="check">✦</span> Áudio tratado com punch e sound design (SFX)</li>
+              <li><span class="check">—</span> Cortes secos + zooms estratégicos de retenção</li>
+              <li><span class="check">—</span> Legendas dinâmicas com palavras-chave em destaque</li>
+              <li><span class="check">—</span> Color grading cinematográfico e nitidez aprimorada</li>
+              <li><span class="check">—</span> Áudio tratado com punch e sound design (SFX)</li>
             </ul>
             <a
               href="https://wa.me/5527998023286?text=Oi!%20Vi%20o%20comparativo%20do%20plano%20Edit%20Max%20no%20site%20e%20quero%20editar%20meus%20v%C3%ADdeos%20com%20a%20Orbe%20Lab!"
@@ -152,18 +251,19 @@
           </div>
         </div>
 
-        <!-- Social Media & Websites Showcase Grid -->
+        <!-- Clean 2-Column Editorial Portfolio Grid -->
         <div class="portfolio-grid">
-          <article class="portfolio-card card-glass tilt-card reveal-left">
+          <article class="portfolio-card studio-panel gs-reveal">
             <div class="portfolio-img-wrap">
-              <img src="portfolio-social.jpg" alt="Portfólio de Artes e Social Media — Orbe Lab" loading="lazy" />
-              <span class="img-tag">Social Media & Design</span>
+              <img src="assets/portfolio-social.jpg" alt="Portfólio de Artes e Social Media — Orbe Lab" loading="lazy" />
+              <span class="img-tag">Social Media &amp; Design</span>
             </div>
             <div class="portfolio-body">
+              <div class="card-index">01</div>
               <h3>Artes que param o scroll</h3>
               <p>
-                Posts estáticos e carrosséis com direção de arte sob medida para cafés,
-                academias, barbearias e marcas que querem se destacar no Instagram.
+                Posts estáticos e carrosséis com direção de arte sob medida para marcas,
+                estúdios e negócios locais que querem se destacar no Instagram.
               </p>
               <a
                 href="https://wa.me/5527998023286?text=Oi!%20Quero%20saber%20mais%20sobre%20os%20pacotes%20de%20posts%20da%20Orbe%20Lab."
@@ -176,12 +276,13 @@
             </div>
           </article>
 
-          <article class="portfolio-card card-glass tilt-card reveal-right">
+          <article class="portfolio-card studio-panel gs-reveal">
             <div class="portfolio-img-wrap">
-              <img src="portfolio-site.jpg" alt="Portfólio de Criação de Sites — Orbe Lab" loading="lazy" />
-              <span class="img-tag">Web Design & Landing Pages</span>
+              <img src="assets/portfolio-site.jpg" alt="Portfólio de Criação de Sites — Orbe Lab" loading="lazy" />
+              <span class="img-tag">Web Design &amp; Motion</span>
             </div>
             <div class="portfolio-body">
+              <div class="card-index">02</div>
               <h3>Sites modernos que vendem</h3>
               <p>
                 Landing pages ultrarrápidas, 100% responsivas no celular e pensadas para
@@ -201,26 +302,69 @@
       </div>
     </section>
 
-    <!-- Pricing / Plans Section -->
-    <section class="section" id="planos">
+    <!-- =========================================================
+         PROCESS SECTION (ARCHITECTURAL 4-STEP PIPELINE)
+    ========================================================== -->
+    <section class="section process-section" id="processo">
       <div class="container">
-        <div class="section-header reveal">
+        <div class="section-header gs-reveal">
+          <span class="eyebrow">COMO TRABALHAMOS</span>
+          <h2>Do briefing à entrega em 4 etapas</h2>
+          <p>Fluxo direto, organizado e sem burocracia para colocar sua marca no ar rápido.</p>
+        </div>
+
+        <div class="process-wrap">
+          <div class="process-line" aria-hidden="true">
+            <span class="process-line-fill" id="processLineFill"></span>
+          </div>
+
+          <div class="process-grid">
+            <div class="process-step studio-panel gs-reveal">
+              <div class="step-num">01</div>
+              <h3>Briefing Rápido</h3>
+              <p>Você conta seu objetivo, público e referências pelo WhatsApp em poucos minutos.</p>
+            </div>
+            <div class="process-step studio-panel gs-reveal">
+              <div class="step-num">02</div>
+              <h3>Produção &amp; Estúdio</h3>
+              <p>Editamos seus vídeos, criamos as artes ou desenvolvemos o site com acabamento profissional.</p>
+            </div>
+            <div class="process-step studio-panel gs-reveal">
+              <div class="step-num">03</div>
+              <h3>Revisão Ágil</h3>
+              <p>Você valida cada detalhe e aplicamos os ajustes finos até ficar exatamente no padrão desejado.</p>
+            </div>
+            <div class="process-step studio-panel gs-reveal">
+              <div class="step-num">04</div>
+              <h3>Entrega Pronta</h3>
+              <p>Arquivos otimizados no formato certo (4:5, 9:16 ou site publicado) prontos para converter.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PRICING / PLANS SECTION
+    ========================================================== -->
+    <section class="section pricing-section" id="planos">
+      <div class="container">
+        <div class="section-header gs-reveal">
           <span class="eyebrow">VALORES DE LANÇAMENTO</span>
           <h2>Planos claros, sem enrolação</h2>
           <p>Escolha o serviço ideal para o momento da sua marca ou leve o combo completo com desconto.</p>
         </div>
 
-        <!-- Category Tabs -->
-        <div class="tabs reveal" role="tablist" aria-label="Categorias de serviços">
-          <button class="tab-btn active" data-tab="videos" role="tab" aria-selected="true">🎬 Edição de Vídeos</button>
-          <button class="tab-btn" data-tab="posts" role="tab" aria-selected="false">📱 Pacotes de Posts</button>
-          <button class="tab-btn" data-tab="sites" role="tab" aria-selected="false">💻 Sites & Combo</button>
+        <div class="tabs-shell gs-reveal" role="tablist" aria-label="Categorias de serviços">
+          <button class="tab-btn active" data-tab="videos" role="tab" aria-selected="true">Edição de Vídeos</button>
+          <button class="tab-btn" data-tab="posts" role="tab" aria-selected="false">Pacotes de Posts</button>
+          <button class="tab-btn" data-tab="sites" role="tab" aria-selected="false">Sites &amp; Combo</button>
         </div>
 
         <!-- TAB 1: VÍDEOS -->
         <div class="tab-panel active" id="tab-videos">
           <div class="pricing-grid">
-            <div class="price-card card-glass tilt-card reveal" data-delay="0">
+            <div class="price-card studio-panel">
               <div class="plan-top">
                 <span class="plan-label">Básico • Limpo</span>
                 <h3>Edit Start</h3>
@@ -243,7 +387,7 @@
               </a>
             </div>
 
-            <div class="price-card card-glass featured tilt-card reveal" data-delay="100">
+            <div class="price-card studio-panel featured">
               <div class="popular-badge">MAIS VENDIDO</div>
               <div class="plan-top">
                 <span class="plan-label">Intermediário • Retenção</span>
@@ -267,7 +411,7 @@
               </a>
             </div>
 
-            <div class="price-card card-glass tilt-card reveal" data-delay="200">
+            <div class="price-card studio-panel">
               <div class="plan-top">
                 <span class="plan-label">Avançado • Alto Impacto</span>
                 <h3>Edit Max</h3>
@@ -295,7 +439,7 @@
         <!-- TAB 2: POSTS -->
         <div class="tab-panel" id="tab-posts">
           <div class="pricing-grid two-col">
-            <div class="price-card card-glass tilt-card">
+            <div class="price-card studio-panel">
               <div class="plan-top">
                 <span class="plan-label">Essencial</span>
                 <h3>Pack Start</h3>
@@ -318,7 +462,7 @@
               </a>
             </div>
 
-            <div class="price-card card-glass featured tilt-card">
+            <div class="price-card studio-panel featured">
               <div class="popular-badge">RECOMENDADO</div>
               <div class="plan-top">
                 <span class="plan-label">Crescimento</span>
@@ -347,7 +491,7 @@
         <!-- TAB 3: SITES & COMBO -->
         <div class="tab-panel" id="tab-sites">
           <div class="pricing-grid two-col">
-            <div class="price-card card-glass tilt-card">
+            <div class="price-card studio-panel">
               <div class="plan-top">
                 <span class="plan-label">Conversão Direta</span>
                 <h3>Landing Page Pro</h3>
@@ -370,7 +514,7 @@
               </a>
             </div>
 
-            <div class="price-card card-glass featured tilt-card">
+            <div class="price-card studio-panel featured">
               <div class="popular-badge">MELHOR CUSTO-BENEFÍCIO</div>
               <div class="plan-top">
                 <span class="plan-label">Tudo em Um</span>
@@ -398,12 +542,12 @@
       </div>
     </section>
 
-    <!-- Final CTA Section -->
-    <section class="section cta-section">
+    <!-- Final Editorial CTA -->
+    <section class="section cta-section" id="contato">
       <div class="container">
-        <div class="cta-box reveal-scale">
+        <div class="cta-box studio-panel gs-reveal">
           <span class="eyebrow">VAMOS TIRAR SUA IDEIA DO PAPEL?</span>
-          <h2>Fale direto com a Orbe Lab no WhatsApp</h2>
+          <h2>Fale direto com a Orbe Lab</h2>
           <p>
             Mande uma mensagem agora, conte o que sua marca precisa e receba
             seu orçamento rápido sem burocracia.
@@ -435,10 +579,10 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="brand">
-        <img src="logo.jpg" alt="Orbe Lab" class="brand-logo" />
-        <span class="brand-name">Orbe<span>Lab</span></span>
+        <img src="assets/orbelab-logo-transparente.png" alt="Orbe Lab" class="brand-logo" />
+        <span class="brand-name">ORBE<span>LAB</span></span>
       </div>
-      <p class="footer-copy">© 2026 Orbe Lab • Vídeos, Social Media & Criação de Sites</p>
+      <p class="footer-copy">© 2026 Orbe Lab • Vídeos, Social Media &amp; Criação de Sites</p>
       <div class="footer-links">
         <a href="https://www.instagram.com/orbelab.br/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://wa.me/5527998023286" target="_blank" rel="noopener">WhatsApp</a>
@@ -446,18 +590,23 @@
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Button -->
+  <!-- Floating WhatsApp (appears cleanly after scrolling past Hero) -->
   <a
     href="https://wa.me/5527998023286?text=Oi!%20Vim%20pelo%20site%20da%20Orbe%20Lab%20e%20quero%20um%20or%C3%A7amento."
     target="_blank"
     rel="noopener"
     class="wa-float"
+    id="waFloat"
     aria-label="Falar com a Orbe Lab no WhatsApp"
   >
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.85 11.85 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.91-9.89 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.85 11.85 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.91-9.89 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
     <span>WhatsApp</span>
   </a>
 
+  <!-- GSAP + ScrollTrigger + Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
